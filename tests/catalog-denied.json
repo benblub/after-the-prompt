@@ -1,0 +1,33 @@
+{
+    "command": "SetAvailability",
+    "initialState": {
+        "User": {
+            "catalog": {
+                "active": true,
+                "role": "Customer"
+            }
+        },
+        "Variant": {
+            "blue-M": {
+                "active": true
+            },
+            "blue-L": {
+                "active": true
+            },
+            "red-M": {
+                "active": true
+            }
+        }
+    },
+    "arguments": {
+        "actor": "catalog",
+        "variant": "blue-M",
+        "active": false
+    },
+    "expect": {
+        "outcome": "rejected",
+        "error": "CatalogManagerRequired",
+        "changes": [],
+        "events": []
+    }
+}

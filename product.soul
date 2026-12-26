@@ -1,0 +1,16 @@
+entity Variant plural "Product Variants" {
+    product: Product
+    sku: Text unique else DuplicateSku
+    priceInCents: Money<CHF> min 1 else InvalidPrice
+    active: Bool
+    taxRate: Percent default 0%
+}
+
+event AvailabilityChanged(variant: Variant, actor: User, active: Bool)
+
+command SetAvailability(actor: User, variant: Variant, active: Bool)
+    on change variant.active from previous to current emit AvailabilityChanged(variant, actor, current) {
+    require actor.active else AccountDisabled
+    require actor.role == "CatalogManager" else CatalogManagerRequired
+    set variant.active = active
+}
